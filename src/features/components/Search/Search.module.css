@@ -1,0 +1,27 @@
+.search__form{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.search__input{
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: 1px solid black;
+}
+
+.search__button{
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    border: none;
+    background-color: aqua;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+
+    &:hover{
+        background-color: darkcyan;
+    }
+}

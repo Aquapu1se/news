@@ -1,24 +1,31 @@
-import React from 'react';
-import logo from './logo.svg';
 import './App.css';
+import Header from './features/components/Header/Header';
+import useNews from './shared/hooks/useNews';
+import { NewsFeed } from './features/widgets/NewsFeed/NewsFeed';
 
 function App() {
+  const news = useNews();
+
+  const { articles, loading, error, selectedSource, setSelectedSource, searchTerm, setSearchTerm } =
+    news;
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Header
+        selectedSource={selectedSource}
+        setSelectedSource={setSelectedSource}
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+      />
+
+      {loading && <div>Завантаження новин...</div>}
+      {error && <div>Помилка: {error}</div>}
+
+      {!loading && searchTerm && (
+        <h2 style={{ textAlign: 'center' }}>Результати пошуку для: "{searchTerm}"</h2>
+      )}
+
+      {!loading && !error && <NewsFeed articles={articles} />}
     </div>
   );
 }
